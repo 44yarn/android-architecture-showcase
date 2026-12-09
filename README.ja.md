@@ -156,7 +156,7 @@ sealed class PreferenceKey<T>(val key: String) {
 
 | カテゴリ | ライブラリ |
 |----------|-----------|
-| 言語 | Kotlin 2.3 |
+| 言語 | Kotlin 2.5 |
 | UI | Jetpack Compose (Material3) |
 | DI | Hilt 2.57 |
 | Navigation | Navigation Compose 2.9 (type-safe route) |
