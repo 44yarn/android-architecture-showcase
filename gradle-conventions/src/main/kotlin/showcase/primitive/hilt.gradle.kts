@@ -14,6 +14,7 @@ dependencies {
     add("implementation", libs.library("androidxHiltNavCompose"))
     add("ksp", libs.library("daggerHiltCompiler"))
     add("ksp", libs.library("androidxHiltCompiler"))
-    // Kotlin 2.3.x workaround: Hilt needs updated kotlin-metadata-jvm
-    add("ksp", "org.jetbrains.kotlin:kotlin-metadata-jvm:${libs.version("kotlin")}")
+    // Hilt bundles an older kotlin-metadata-jvm than the Kotlin compiler emits (2.5 metadata vs 2.4 max).
+    // Pin it for the aggregating javac task (hiltJavaCompile*).
+    add("annotationProcessor", "org.jetbrains.kotlin:kotlin-metadata-jvm:${libs.version("kotlin")}")
 }

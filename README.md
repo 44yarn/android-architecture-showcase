@@ -157,11 +157,11 @@ sealed class PreferenceKey<T>(val key: String) {
 |----------|---------|
 | Language | Kotlin 2.5 |
 | UI | Jetpack Compose (Material3) |
-| DI | Hilt 2.57 |
-| Navigation | Navigation Compose 2.9 (type-safe routes) |
+| DI | Hilt 2.61 |
+| Navigation | Navigation Compose 2.10 (type-safe routes) |
 | Async | Kotlin Coroutines + Flow |
 | Storage | Preferences DataStore |
-| Build | AGP 8.13, KSP, Convention Plugins |
+| Build | AGP 9.5, KSP, Convention Plugins |
 | Code Quality | ktlint |
 | Testing | JUnit, MockK, Truth, Turbine |
 
