@@ -5,9 +5,11 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 @Suppress("ConstPropertyName")
 object AndroidConfig {
-    const val compileSdk: Int = 36
+    // Latest AndroidX (Compose 1.13 / Navigation 2.10 / core 1.19) requires API 37.1.
+    const val compileSdk: Int = 37
+    const val compileSdkMinor: Int = 1
     const val minSdk: Int = 31
-    const val targetSdk: Int = compileSdk
+    const val targetSdk: Int = 36
 
     const val versionCode: Int = 1
     const val versionName: String = "1.0.0"

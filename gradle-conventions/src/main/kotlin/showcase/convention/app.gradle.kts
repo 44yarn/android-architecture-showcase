@@ -15,7 +15,6 @@ import showcase.util.library
  */
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
 }
 
 // Cross-module ktlint applied at runtime: precompiled scripts cannot list
@@ -23,7 +22,11 @@ plugins {
 pluginManager.apply("showcase.primitive.ktlint")
 
 androidApplication {
-    compileSdk = AndroidConfig.compileSdk
+    compileSdk {
+        version = release(AndroidConfig.compileSdk) {
+            minorApiLevel = AndroidConfig.compileSdkMinor
+        }
+    }
 
     defaultConfig {
         minSdk = AndroidConfig.minSdk
@@ -45,10 +48,6 @@ androidApplication {
 
 tasks.withType<KotlinCompile>().configureEach {
     compilerOptions.jvmTarget.set(AndroidConfig.jvmTarget)
-    // KT-73255: apply annotations like @StringRes / @DrawableRes / @ApplicationContext
-    // to both the constructor parameter and the property/field, silencing Lint warnings
-    // about resource ID annotations on `val` constructor params.
-    compilerOptions.freeCompilerArgs.add("-Xannotation-default-target=param-property")
 }
 
 dependencies {

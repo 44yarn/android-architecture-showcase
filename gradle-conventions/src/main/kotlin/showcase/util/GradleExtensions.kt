@@ -1,7 +1,7 @@
 package showcase.util
 
-import com.android.build.gradle.TestedExtension
-import com.android.build.gradle.internal.dsl.BaseAppModuleExtension
+import com.android.build.api.dsl.ApplicationExtension
+import com.android.build.api.dsl.CommonExtension
 import org.gradle.api.Project
 import org.gradle.api.artifacts.MinimalExternalModuleDependency
 import org.gradle.api.artifacts.VersionCatalog
@@ -18,10 +18,10 @@ fun VersionCatalog.version(name: String): String =
 fun VersionCatalog.library(name: String): MinimalExternalModuleDependency =
     findLibrary(name).get().get()
 
-fun Project.android(action: TestedExtension.() -> Unit) {
+fun Project.android(action: CommonExtension.() -> Unit) {
     extensions.configure(action)
 }
 
-fun Project.androidApplication(action: BaseAppModuleExtension.() -> Unit) {
+fun Project.androidApplication(action: ApplicationExtension.() -> Unit) {
     extensions.configure(action)
 }
