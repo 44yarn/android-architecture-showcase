@@ -4,8 +4,7 @@
     <application>
         <activity
             android:name="io.github.yarn44.showcase.feature.info.InfoActivity"
-            android:exported="false"
-            android:theme="@style/Theme.Showcase" />
+            android:exported="false" />
     </application>
 
 </manifest>
